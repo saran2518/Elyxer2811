@@ -21,6 +21,7 @@ export type Database = {
           member_number: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           has_seen_plus_popup?: boolean
@@ -43,6 +44,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           pause_profile?: boolean
@@ -64,7 +66,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_early_access_total: { Args: never; Returns: number }
+      get_early_access_total: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
